@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Grant Intelligence System</title>
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="glass-bg"></div>
+    <div class="container">
+        
+        <header class="app-header">
+            <h1>🚀 AI Grant Intelligence System</h1>
+            <p>Empowered by a 5-Agent Architecture to maximize your funding success.</p>
+        </header>
+
+        <main class="app-layout">
+            
+            <!-- Sidebar / Config -->
+            <aside class="sidebar glass-panel">
+                <h2>⚙️ Configuration</h2>
+                <div class="input-group">
+                    <label for="api_key">Gemini API Key</label>
+                    <input type="password" id="api_key" placeholder="Enter API Key from Google AI Studio">
+                </div>
+            </aside>
+
+            <!-- Main Input Form -->
+            <section class="form-section glass-panel">
+                <form id="grantForm">
+                    <div class="form-grid">
+                        
+                        <!-- Funding Opportunity -->
+                        <div class="card">
+                            <h3>📄 Funding Opportunity</h3>
+                            <div class="input-group">
+                                <label for="funding_priority">Funding Agency Priority & Objectives</label>
+                                <textarea id="funding_priority" rows="3" required></textarea>
+                            </div>
+                        </div>
+
+                        <!-- Researcher Details -->
+                        <div class="card">
+                            <h3>👨‍🔬 Researcher Details</h3>
+                            <div class="input-group">
+                                <label for="researcher_name">Researcher Name</label>
+                                <input type="text" id="researcher_name" required>
+                            </div>
+                            <div class="input-group">
+                                <label for="researcher_skills">Skills / Expertise / Background</label>
+                                <textarea id="researcher_skills" rows="3" required></textarea>
+                            </div>
+                        </div>
+
+                        <!-- Project Idea -->
+                        <div class="card full-width">
+                            <h3>💡 Project Idea</h3>
+                            <div class="input-group">
+                                <label for="project_title">Project Title</label>
+                                <input type="text" id="project_title" required>
+                            </div>
+                            <div class="grid-2">
+                                <div class="input-group">
+                                    <label for="project_objective">Objective & Expected Impact</label>
+                                    <textarea id="project_objective" rows="4" required></textarea>
+                                </div>
+                                <div class="input-group">
+                                    <label for="project_method">Methodology (Optional)</label>
+                                    <textarea id="project_method" rows="4"></textarea>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Budget Planning -->
+                        <div class="card full-width">
+                            <h3>💰 Budget Planning (₹)</h3>
+                            <div class="grid-3">
+                                <div class="input-group">
+                                    <label for="equipment">Equipment Cost</label>
+                                    <input type="number" id="equipment" min="0" value="0">
+                                </div>
+                                <div class="input-group">
+                                    <label for="personnel">Personnel Cost</label>
+                                    <input type="number" id="personnel" min="0" value="0">
+                                </div>
+                                <div class="input-group">
+                                    <label for="misc">Miscellaneous Cost</label>
+                                    <input type="number" id="misc" min="0" value="0">
+                                </div>
+                            </div>
+                        </div>
+
+                    </div>
+                    
+                    <button type="submit" class="btn-primary" id="generateBtn">
+                        ✨ Generate AI Proposal
+                    </button>
+                </form>
+            </section>
+        </main>
+
+        <!-- Loader -->
+        <div id="loader" class="hidden">
+            <div class="spinner"></div>
+            <p>🧠 The multi-agent system is currently strategizing, architecting, and writing your proposal... Please wait (1-2 mins).</p>
+        </div>
+
+        <!-- Output Result Section -->
+        <section id="resultSection" class="glass-panel hidden">
+            <div class="result-header">
+                <h2>✅ Grant Proposal Generated Successfully</h2>
+                <button id="copyBtn" class="btn-secondary">Copy to Clipboard</button>
+            </div>
+            <div id="proposalContent" class="markdown-body">
+                <!-- Proposal injects here -->
+            </div>
+        </section>
+
+    </div>
+
+    <!-- App JS -->
+    <script src="app.js"></script>
+</body>
+</html>
